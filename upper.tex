@@ -1,0 +1,1579 @@
+% Standalone pdfLaTeX source. Run three times for all references.
+\documentclass[11pt,a4paper]{article}
+% Omit volatile pdfTeX metadata to make the output reproducible.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=24mm,top=24mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage{enumitem,needspace,placeins,tikz}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{accent}{HTML}{006861}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{xurl}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ray}[1]{\langle #1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\Span}{span}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=*}
+\setlength{\parskip}{1pt plus .6pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{13pt}
+\setlength{\intextsep}{11pt}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Orthogonal incidences and maximal quantum Latin squares}
+\fancyhead[R]{\footnotesize\sffamily\color{accent}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\S\,\thesection}{}}
+\fancyfoot[C]{\footnotesize\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\articleTitle}{Orthogonal incidences of complex rays and families of maximal quantum Latin squares}
+\hypersetup{pdftitle={\articleTitle},pdfauthor={Sergio Hernandez Lopez},pdfsubject={Combinatorial designs and projective incidence geometry},
+pdfkeywords={Quantum Latin squares, maximal cardinality, orthogonality, projective lines, entropy}}
+\newcommand{\articleByline}{Sergio Hernandez Lopez\\[2pt]{\small Accon Smart, Spain}}
+\newcommand{\articleDate}{21 December 2026}
+\begin{document}
+\thispagestyle{plain}
+{\centering\LARGE\bfseries\color{ink}\articleTitle\par}
+\vspace{8pt}
+{\centering\normalsize\articleByline\par}
+\vspace{2pt}
+{\centering\small\articleDate\par}
+\vspace{10pt}
+\begingroup\small
+\noindent\textbf{Abstract.}
+Let $r\ge1$ be the size of a family of pairwise orthogonal quantum Latin
+squares of order $n$ in which each square has $n^2$ distinct rays.
+We show that, with $p=(n-1)/r$ and $n$ tending to infinity,
+\[
+                     \log n\le (1145/1241+o(1))p\log p.
+\]
+This lowers the leading coefficient from one. In one square we
+extract two large sets of rays with many orthogonal pairs, and a trace
+inequality for three projections bounds the dimension of their joint
+span. A flag of
+hyperplanes controls the rank of the symmetric squares of their
+projections. A weighted estimate for rich lines then lets us choose
+successive common neighbors while retaining large entropy in
+quotients. Counting the hyperplanes they can determine gives the
+bound. We also give a separate incidence theorem for finite sets of
+complex rays under subspace-mass, hyperplane and sparsity assumptions.
+A Lean development proves the family bound and its inversion.
+\par\medskip
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 05B15. Secondary 52C35, 81P45.\\
+\textbf{Keywords.} Quantum Latin square, orthogonality, incidence geometry, complex rays, entropy.
+\par\endgroup
+
+\section{Introduction}
+
+Throughout we consider orders $n\ge2$ and use the inner product
+linear in the second argument.
+A quantum Latin square of order $n$ is an $n$ by $n$ array of unit
+vectors of $\C^n$ with an orthonormal basis in each row and each
+column~\cite{MV}. We call it \emph{maximal} when its $n^2$ entries
+represent distinct one-dimensional subspaces. Two squares are
+orthogonal if their cellwise tensor products form an orthonormal
+basis of $\C^n\otimes\C^n$~\cite{MV2}. Let $Q_{\max}(n)$ be the
+largest size of a pairwise orthogonal family of maximal squares,
+with value zero if none exists.
+
+Constructions of pairs appear in~\cite{LZC}.
+In earlier work~\cite[Theorem~1.1]{Pair} the author obtained
+$Q_{\max}(n)\ge c n^{5/114}$ for some $c>0$ and all sufficiently
+large $n$. On the upper side, the same work~\cite[Theorem~1.3 and
+(6.5)]{Pair} proved
+$\log n\le p\log p+O(p)$ for $p=(n-1)/r$ and obtained
+\[
+  Q_{\max}(n)\le\frac{n}{\log n}
+        \big(\log\log n-\log\log\log n+O(1)\big).
+\]
+Our result lowers the leading coefficient from $1$ to
+$1145/1241$. We do not expect this coefficient to be optimal. A large gap
+remains between the upper and lower bounds. All unmarked logarithms are natural.
+Section~\ref{sec:mass} recalls the projector and support argument
+of~\cite[\S6]{Pair} and gives the quantitative version we use.
+Section~\ref{sec:groups} extracts two large groups and compares their
+projections. The remaining argument is a geometric incidence estimate.
+In particular, the proof below does not require the asymptotic
+bound of~\cite{Pair} as an input.
+
+\begin{theorem}\label{main}
+Along any sequence of families of $r\ge1$ pairwise orthogonal maximal
+quantum Latin squares of order $n$, with $n\to\infty$,
+the parameter $p=(n-1)/r$ tends to infinity and
+\[
+             \limsup\frac{\log n}{p\log p}\le\frac{1145}{1241}.
+\]
+For every fixed $c_*>1145/1241$ and $\varepsilon>0$, all sufficiently large $n$ satisfy
+\[
+ Q_{\max}(n)\le\frac{c_*(n-1)}{\log n}
+          \left(\log\log n-\log\log\log n-\log c_*+\varepsilon\right).
+\]
+\end{theorem}
+
+The estimate is asymptotic and gives no practical threshold. The
+argument uses no assumption on a common basis or a prescribed form for
+the entries. Here is the underlying dimension comparison. If
+$\log_p n\ge\lambda_*p$ along a sequence for some fixed
+$\lambda_*>1145/1241$, we can choose
+$1145/1241<\gamma<\min(1,\lambda_*)$ and find two possibly equal
+sets of $p^{(\gamma+o(1))p}$ rays in one square. At least a fraction
+$c/p$ of the cross pairs are orthogonal for some fixed $c>0$. Their spans
+have dimensions $D,D'$ and the pairing has rank $m$. We get
+\[
+          D+D'-m\le(\gamma+\delta)p,\qquad 8\delta<\gamma .
+\]
+The term $D'-m$ measures how much dimension we can lose on
+projecting the second set into the span of the first. Sections
+\ref{sec:rank}--\ref{sec:count} show why so small a loss
+is incompatible with the incidence density.
+
+The geometric result, Theorem~\ref{geometry}, applies to arbitrary
+finite sets of complex rays with subspace and hyperplane conditions.
+One of the sets must be sparse in subspaces of codimension proportional
+to $p$. When the displayed dimension bound holds, the fraction of
+orthogonal pairs is $o(1/p)$. We obtain this by projecting to a
+sequence of quotients. A weighted estimate for rich lines provides
+directions of small entropy loss. Near the end of the sequence, more
+directions remain than can be specified by the available hyperplanes.
+This forces the dimension of a common kernel to grow by two at each
+of the last steps.
+
+\section{Mass and support}\label{sec:mass}
+
+A \emph{cell} is a position, and an \emph{entry} specifies both a
+cell and a square. Take a family of size $r\ge1$, put $p=(n-1)/r$
+and fix one square $X$. Write
+$P_s=x_sx_s^*$ for the projector at cell $s$. Write $D_X$ for
+the dimension of the complex span of these projectors.
+Along with the $r$ squares use two extra coordinates, the standard
+basis vectors indexed by row and by column. Any two coordinates
+give an orthonormal product basis. In particular two distinct cells
+can be nonorthogonal in at most one coordinate.
+
+\begin{lemma}\label{base}
+We have $r\le n-1$, $\sum_X D_X\le rnp$, and the following
+identities and bounds for each square. Write $d=r+1$ and let
+$a_s(t)$ be the sum of squared overlaps at $s,t$ in the $d$ other
+coordinates. Then
+\begin{align}
+  &\sum_s P_s=nI,\qquad \sum_t a_s(t)P_t=dI,\qquad
+       \sum_{t:x_t\perp x_s}P_t\succeq d(I-P_s),\label{energy}\\
+  &|\{s:x_s\in W\}|\le j p^{j-1}\qquad
+                      (\dim W=j\ge1).\label{mass}
+\end{align}
+If $S$ is any nonempty set of entries in one square, spanning a
+$j$-space with $j\ge2$, some hyperplane of that span contains at
+least $|S|/(2p)$ of them.
+\end{lemma}
+\begin{proof}
+For each of the $r+2$ coordinates, map a traceless matrix $A$ to
+the list of values $\tr(AP_s)$ for the corresponding projectors.
+The image is orthogonal to the constants, since $\sum_sP_s=nI$.
+Its dimension is the projector span dimension minus one, by the
+nondegenerate trace pairing and the presence of $I$ in the span.
+For two coordinates $\sum_sP_s\otimes P'_s=I\otimes I$. Testing
+against $A^*\otimes B$ gives
+$\sum_s\overline{\tr(AP_s)}\tr(BP'_s)=\overline{\tr A}\tr B=0$,
+so the images are perpendicular. Each has dimension at least
+$n-1$, since each coordinate contains an orthonormal basis and
+the projectors of such a basis are linearly independent. Consequently
+$(r+2)(n-1)\le n^2-1$ and
+$\sum_X D_X\le(n-1)^2+r\le n(n-1)=rnp$.
+
+Contracting each product identity at the vector of the other
+coordinate in cell $s$ gives the middle equality of~\eqref{energy}
+after summing. We have $a_s(s)=d$, and off the diagonal
+$a_s(t)\le1$ with positive weight possible only if $x_t\perp x_s$.
+This gives the operator inequality.
+
+Let $\Pi_W$ project onto the span $W$ of $S$. Taking traces there
+and summing gives
+\begin{equation}\label{compress}
+ \sum_{t:\Pi_W x_t\ne0}\|\Pi_W x_t\|^2
+       |\{s\in S:x_s\perp x_t\}|\ge d(j-1)|S|.
+\end{equation}
+The weights sum to $nj$ and $d/n\ge1/p$. Thus some genuine
+hyperplane contains at least $(j-1)|S|/(jp)$ entries. This proves
+the last assertion, and induction gives~\eqref{mass} from
+maximality in dimension one. If the entries span a smaller space
+we use monotonicity in $j$, since $p\ge1$. Taking $W=\C^n$ gives
+$n\le p^{n-1}$, so in fact $p>1$.
+\end{proof}
+
+Fix a reference row $E$ in a square $X$. The support of an entry
+is the set of members of the basis on $E$ having nonzero inner
+product with it. An entry on $E$ itself has support size one.
+
+\begin{lemma}\label{marked}
+Mark $N$ cells in this square, each of support size at most $k$,
+where $1\le k\le h$, $h\ge2$ and $2nD_X<hN$. There is a nonempty
+set $U$ of marked cells with the same support, spanning at most $k$
+dimensions, such that
+\begin{equation}\label{bill}
+ \log n\le \log|U|+h\big(83+\log(2+\log h)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For cell sets $S$ let $W_S=\spn\{x_s:s\in S\}$ and
+$D(S)=\dim\spn\{P_s:s\in S\}$. Among subsets of the marked set,
+including the empty set, choose $Y$ maximizing $D(Y)-h\dim W_Y$.
+Put $V=W_Y$, let $\pi$ be the quotient by $V$ and set
+\[
+ m(S)=\dim\pi W_S,\qquad d'(S)=\dim\spn\{\pi P_s:s\in S\}.
+\]
+Comparison with the empty set gives $\dim V\le D_X/h<N/(2n)$.
+For every marked subset $S$ we have
+\[
+ d'(S)\le D(Y\cup S)-D(Y)\le h\,m(S).
+\]
+Indeed composition with $\pi$ kills the projectors in $Y$, and
+the dimension gain from adjoining $S$ to $Y$ is $m(S)$.
+
+Discard the marked cells in $V$. Each row is an orthonormal basis,
+so at most $\dim V$ of its entries lie in $V$. Hence we discard
+fewer than $N/2$ cells.
+For $a\in E$ let $T_a$ consist of the remaining marks using $a$,
+and put $g_a=\dim W_{T_a}$ and $b_a=\sum_{s\in T_a}|\langle a,x_s\rangle|^2$.
+Then $\sum b_a>N/2$, $b_a\le n$, and $\sum g_a\le kD_X$.
+Indeed a basis chosen from the remaining projectors, applied to $a$,
+spans $W_{T_a}$, and each basis matrix survives for at most $k$
+choices. Hence $ng_a<khb_a$ for some $a$. Taking $T=T_a$, we have
+$|T|\ge n/(kh)$ and $m(T)\le g_a\le kh$ since $b_a>0$,
+$g_a\ge1$ and $b_a\le\min(n,|T|)$. All members of this nonempty
+$T$ lie outside $V$, so $m(T)\ge1$.
+
+Put $\ell=h(2+\log h)$. Begin a stage with a nonempty subset of $T$
+of projected dimension $m$. While the union of supports exceeds
+$\ell$ and the remaining projected dimension exceeds $m/2$, remove all
+entries using a least used coordinate in that union. If the current
+set is $S$ and the removed group is $R$, then
+\[
+ |R|\le(k/\ell)|S|,\qquad d'(S\setminus R)+m(R)\le d'(S).
+\]
+For the rank inequality, evaluate the projected matrices at the
+chosen coordinate. The image spans $\pi W_R$, and the remaining projectors
+are in the kernel. The remainder is nonempty since $k/\ell<1/2$.
+Every nonempty group has
+projected dimension at least one, so there are at most $hm$
+removals and at most $2h$ of projected dimension above $m/2$.
+The retained cells are those in the current set together with
+the smaller groups already set aside. Each larger removal
+costs at most a fraction $k/\ell$ of this total, since the current
+set $S$ is part of the retained set.
+The largest among the smaller groups and the final remainder
+therefore keeps a fraction at least $(1-k/\ell)^{2h}/(1+hm)$.
+It has support union of size at most $\ell$ or has at most half the
+initial projected dimension. Stop if the support union is at most
+$\ell$. Otherwise use this set for the next stage.
+When $m=1$ the dimension cannot halve.
+
+The logarithmic cost per stage is at most
+$\log(1+kh^2)+4kh/\ell$ since $k/\ell\le1/2$. There are at most
+$1+\log(kh)/\log2$ stages. At termination there are at most
+$(e\ell/k)^k$ different supports. Indeed summing $(k/\ell)^{|J|}$
+over all subsets $J$ of the final union gives at most
+$(1+k/\ell)^\ell\le e^k$. Keep a largest class of equal supports.
+Writing $L=2+\log h$, the total cost is bounded by
+\begin{align*}
+ &\log(kh)+(1+\log(kh)/\log2)(\log(1+kh^2)+4kh/\ell)
+       +k(1+\log(\ell/k))\\
+ &\qquad\le 2h+4L(4\log h+4h/L)+h(1+\log L)
+          \le h(83+\log L).
+\end{align*}
+Here $\log 2\ge1/2$, $1+h^3\le h^4$,
+$k\log(h/k)\le h-k$ and $\log h<L\le2\sqrt h$, so $16L\log h\le64h$.
+This proves~\eqref{bill}.
+\end{proof}
+
+
+\section{Two groups of rays}\label{sec:groups}
+
+For a square $X$ let $L_X$ count ordered pairs of cells with
+nonorthogonal entries, including the diagonal. Distinct cells
+can contribute to at most one $L_X$ and must differ in both
+indices to contribute at all. Thus
+\[
+  \sum_X L_X\le rn^2+n^2(n-1)^2\le rn^3p .
+\]
+Fix $0<a<1$. By averaging $L_X/(n^3p)+aD_X/(np)$ and using
+Lemma~\ref{base}, we can choose \emph{one} square satisfying
+\begin{equation}\label{selection}
+       L_X\le(1+a)n^3p,\qquad aD_X\le2np .
+\end{equation}
+Over all choices of reference row, the sum of all the support
+sizes is $L_X$. Fix one such row on which the sum over all cells
+is at most $2n^2p$. Set $k=\lceil4p/a\rceil$ and $h=10p/a^2$.
+In any set of at least $an^2$ cells we can mark at least $an^2/2$
+cells with support size at most $k$. We have $2\le h$, $k\le h$
+and, with $N$ marks, $hN\ge5n^2p/a>2nD_X$.
+Thus Lemma~\ref{marked} applies repeatedly in this same square.
+
+Apply this selection with $a=1/2$. For every family, the
+resulting set $U$ satisfies $|U|\le jp^{j-1}$ by~\eqref{mass},
+where $1\le j\le40p$. Using $\log t\le t$ for $t>0$ in~\eqref{bill} gives
+\begin{equation}\label{crude}
+  \log n\le40p+40p^2+40p(85+40p)\le5100p^2.
+\end{equation}
+Thus $p\ge\sqrt{(\log n)/5100}$ tends to infinity with $n$.
+
+If the limit superior in Theorem~\ref{main} exceeds $1145/1241$,
+pass to a subsequence with $n\to\infty$ on which, for fixed $\lambda_*$,
+\begin{equation}\label{setting}
+   \log n\ge\lambda_*p\log p,\qquad\lambda_*>1145/1241.
+\end{equation}
+Choose
+\[
+  \frac{1145}{1241}<\sigma_0<\gamma<\min(1,\lambda_*).
+\]
+Use the following constants for the selection of two groups.
+\[
+  \delta=\sigma_0/8,\qquad \Lambda=17/15,\qquad
+  \theta=(1+\Lambda)\delta=4\sigma_0/15,\qquad K=229/72.
+\]
+We need the dimension loss to be at most $\delta p$ above $\gamma p$.
+The larger threshold $\theta$ will allow us to test two related costs
+together. The choice of $\sigma_0$ gives precisely $K(1-\sigma_0)<\theta$.
+Fix $h_*$ strictly between these numbers and $\tau>0$ with
+$K(1-\sigma_0)+\tau<h_*$. By continuity choose $0<a<1$ so small that
+\begin{equation}\label{room}
+   (K+\tau)(1+a)<(1-a)^2\big((h_*+(K+2)\sigma_0)(1-a)-2\sigma_0\big).
+\end{equation}
+The value $\Lambda=17/15$ has not been optimized. With
+$\theta=(1+\Lambda)\sigma_0/8$ and $K=2+25\Lambda/24$, the threshold
+$1145/1241$ is exactly $K/(K+(1+\Lambda)/8)$, the value of $\sigma_0$
+at which $K(1-\sigma_0)=\theta$. A larger $\Lambda$ would lower this
+threshold, but the pointwise estimate below requires
+$(1+\Lambda)/8+1/8+25\Lambda/48\le1$, which equals $707/720$ at
+$\Lambda=17/15$.
+All these constants are now fixed. For each sufficiently large $p$
+on the subsequence, choose a square and a reference row afresh
+using this $a$ in~\eqref{selection}. We will form groups and then
+choose a cell in one of them. The density constant in
+Proposition~\ref{pair} will depend only on the fixed parameters.
+
+\begin{lemma}\label{groups}
+For all sufficiently large $p$ along~\eqref{setting}, we can partition a set $G$
+of at least $(1-a)n^2$ cells of the selected
+square into groups $U$ of size $p^{(\gamma+o(1))p}$. Their spans
+have dimension at least $\sigma_0 p$. Every codimension $i$ subspace
+$V$ of $\spn U$ satisfies
+\begin{equation}\label{generic}
+                   |U\cap V|\le e^{-i/a}|U|.
+\end{equation}
+Here and below we identify cells of the square with their rays.
+The size estimates are uniform in the groups.
+\end{lemma}
+\begin{proof}
+Whenever at least $an^2$ cells remain, use Lemma~\ref{marked}
+as above. Since $h=O_a(p)$, the set of equal-support cells found
+there has log size at least
+$\lambda_*p\log p-O_a(p\log\log p)\ge\gamma p\log p+\log 2$
+eventually, by~\eqref{bill} and~\eqref{setting}. We can take a
+subset $U_0$ of exactly $\lceil p^{\gamma p}\rceil$ of these cells,
+in at most $k$ dimensions. Among nonempty subsets of $U_0$ maximize
+$|U|e^{-\dim(\spn U)/a}$. Comparing with $U_0$ gives
+$|U|\ge |U_0|e^{-k/a}$ and comparing with $U\cap V$ gives
+\eqref{generic} whenever this intersection is nonempty.
+For $j=\dim\spn U\le k=O_a(p)$ we have $\log j=O_a(\log p)$.
+Thus the size bounds and~\eqref{mass} give $j\ge(\gamma-o(1))p$.
+Remove $U$ and repeat. All estimates depend only on $p$ and the
+fixed constants.
+\end{proof}
+
+\begin{proposition}\label{pair}
+There is a fixed $c>0$ such that for all sufficiently large $p$
+there are two groups
+$A,B$, possibly equal, with $D=\dim\spn A$ and
+$b=\dim(\spn B\cap(\spn A)^\perp)$, such that
+\begin{equation}\label{target}
+ D+b\le(\gamma+\delta)p,\qquad
+ \Pr_{x\in A,\, y\in B}(x\perp y)\ge c/p,\qquad 8\delta<\gamma .
+\end{equation}
+The rays are independent and uniform.
+\end{proposition}
+\begin{proof}
+Put $N=n^2$. The set $G$ indexes \emph{cells}. A sum over $u\in G$
+counts a group of size $j$ exactly $j$ times. For $u\in G$ write
+$W_u$ for its group's span, $Q_u$ for the orthogonal projection
+onto $W_u$, $k_u=\dim W_u$ and $\kappa_u=k_u/p$. Put
+\[
+   w_u(s)=\tr(Q_uP_s),\qquad h_{uv}=\tr(Q_uQ_v)
+   \quad (u,v\in G,\ s\text{ any cell}).
+\]
+Let $\Omega_u$ consist of all cells with $w_u(s)>0$, enlarged to
+include an entire group whenever it meets that set. A group of $v$
+is included exactly when $h_{uv}>0$, since its entries span $W_v$.
+Put $g_u=|\Omega_u|/(np)$. Then
+\begin{equation}\label{extent}
+ \kappa_u\le g_u,\qquad
+     (1-a)^2\sum_{u\in G} g_u\le(1+a)N .
+\end{equation}
+Indeed $\sum_s w_u(s)=nk_u$ and $w_u(s)\le1$. In each included
+group at least a fraction $1-a$ have $w_u(s)>0$, since the rest
+lie in a proper subspace and $e^{-1/a}\le a$. Outside $G$ every
+$s\in\Omega_u$ has $w_u(s)>0$ by definition.
+For each $s$ with positive weight, at least a fraction $1-a$ of the group of $u$
+is nonorthogonal to $x_s$, by the same reasoning. Counting over
+whole groups gives $(1-a)^2\sum_u|\Omega_u|\le L_X$, proving
+\eqref{extent}.
+
+For each $u\in G$ write $\E_u$ for expectation on the $N$ cells
+with probabilities $\mu_u(s)=w_u(s)/(nk_u)$. Define
+\[
+ M=\frac1n\sum_{u\in G} Q_u/k_u,\qquad
+ t_s=\sum_{u\in G}\mu_u(s)=x_s^*Mx_s,\qquad
+ \mathcal V=\sum_{s}(t_s-1)^2 .
+\]
+The last sum runs over all cells, so $\sum_s t_s=|G|\ge(1-a)N$.
+Cauchy--Schwarz and $\sum_sP_s=nI$ give
+\begin{equation}\label{variance}
+ \mathcal V+2|G|-N=\sum_s t_s^2\le\sum_s\|Mx_s\|^2
+       =\frac1n\sum_{u,v\in G}\frac{h_{uv}}{k_uk_v}.
+\end{equation}
+
+\paragraph{Two costs.}
+A pair of cells sampled near $W_u$ incurs a cost for the parts of
+their spaces missed by $W_u$. To control the dimension of their
+joint projection we also need to know how much mass each space
+sees outside the neighborhood of the other.
+
+For $s\in G$ put
+\[
+ X_s=\kappa_s-\sigma_0,\quad Y_s=g_s-\sigma_0,\quad
+ z_s=\min\{2\theta,X_s\},\quad \rho_u(s)=h_{us}/p,\quad
+ e_u(s)=1-\rho_u(s)/\kappa_s .
+\]
+Outside $G$ put $z_s=\rho_u(s)=0$ and $e_u(s)=1$.
+For $u\in G$ with $X_u\le \theta$ put $q_u(s)=\min\{\theta,\kappa_s-\rho_u(s)\}$
+if $s\in G$, and $q_u(s)=\theta$ otherwise. For $X_u>\theta$ put $q_u(s)=0$
+everywhere.
+
+To explain the next choice, write $A_0=X_u+q_u(s)+q_u(t)$.
+The excess $\Delta$ in the joint dimension, defined below, is at most
+$A_0$ when $A_0<\theta$. If one truncates at $\delta$ in place of $\theta$
+and uses only this cost, the averaging below with $f=J=0$ gives
+a sufficient condition $2(1-\sigma_0)<\delta$, or $\sigma_0>16/17$.
+Indeed the first cost alone has sum at most $2Z+2\sigma_0(N-|G|)$
+by the first inequality in the averaging step, discarding negative
+terms. For the smaller cap the same calculation uses $1/8$ in place
+of $4/15$.
+We allow $A_0$ up to $\theta$ and ask what a failure $\Delta>\delta$
+would cost. The midpoint inequality~\eqref{midpoint} then forces
+$W_s$ to have little overlap with any space perpendicular to $W_t$.
+Either $\Omega_t$ is large, recorded by $Y_t$, or $W_s$ sees mass
+outside $\Omega_t$. We choose $f_s$ to be at least $8(\theta-A_0)$
+on that outside set. The term $X_s/8$ accounts for the excess in
+$k_s$ when the outside mass is below $1/8$. The two occurrences of
+$q$ will each save $25/48$ times the mean of $f$, exactly offsetting
+the factor $25/24$ in the average of the second cost.
+
+With this in mind put
+\begin{align*}
+ f_u(s)&=\min\{\Lambda\sigma_0,
+            \max\{0,\Lambda\sigma_0+\sigma_0/2-4\rho_u(s)\}\},\\
+ F_u&=\E_u f_u,\qquad
+ J_u=\min\{2\Lambda\delta,\ \Lambda Y_u+F_u+\Lambda X_u/8\}.
+\end{align*}
+For $u\notin G$ put $J_u=0$. Our total cost at $u\in G$ is
+\[
+             C_u=X_u+2\E_u q_u+\E_u J .
+\]
+Here and below $\E_u J$ means $\sum_s \mu_u(s)J_s$.
+
+\paragraph{Pointwise estimate.}
+For every $u\in G$ and every cell $s$,
+\begin{equation}\label{truncate}
+ 0\le q_u(s)\le \sigma_0 e_u(s)+\tfrac4{15}z_s-\tfrac{25}{48}f_u(s).
+\end{equation}
+Nonnegativity follows from $h_{us}\le k_s$ on $G$. If $f_u(s)>0$,
+drop the nonnegative $z_s$ term and use $q_u(s)\le\theta$
+(even for $X_u>\theta$) and $\sigma_0 e_u(s)\ge\sigma_0-\rho_u(s)$.
+Indeed $\theta+\rho_u(s)+(25/48)f_u(s)$ is at most $\sigma_0$.
+As a function of $\rho_u(s)$ on this range it increases up to
+$\delta$ and decreases thereafter. At $\delta$ its ratio to
+$\sigma_0$ is $4/15+1/8+(25/48)(17/15)<1$.
+
+It remains to consider $f_u(s)=0$, which implies $s\in G$.
+If $X_u>\theta$ the bound is immediate. Otherwise set $\kappa=\kappa_s$
+and $e=e_u(s)$. For $\kappa\le\sigma_0+2\theta$ the maximum of
+$\min\{\theta,\kappa e\}-\sigma_0 e$ over $e\ge0$ is
+$\theta(\kappa-\sigma_0)/\kappa\le(4/15)z_s$.
+For larger $\kappa$, we have $\rho_u(s)\le\kappa_u\le\sigma_0+\theta$,
+so $e>\theta/(\sigma_0+2\theta)$. Since $z_s=2\theta$ and
+$4/15=\theta/\sigma_0$, the required inequality follows from
+$\sigma_0\theta/(\sigma_0+2\theta)+2\theta^2/\sigma_0>\theta$.
+
+\paragraph{Averaging.}
+Outside $\Omega_u$ both $w_u(s)$ and $\rho_u(s)$ vanish.
+As $e_u(s)\ge0$, we may replace $w_u(s)$ by one on $\Omega_u$
+for an upper bound. Expanding $e_u$ and using $h_{us}=0$ on
+$G\setminus\Omega_u$ gives
+\[
+ \E_u e_u\le g_u/\kappa_u-\frac{1}{n}\sum_{s\in G}\frac{h_{us}}{k_uk_s}.
+\]
+Write $X_{\rm tot}=\sum_{u\in G}X_u$, $Z=\sum_{u\in G}Y_u$ and
+$F=\sum_{u\in G}F_u$. Using
+$\sigma_0(g_u/\kappa_u-1)\le g_u-\kappa_u$ and~\eqref{variance},
+\begin{align*}
+ \sigma_0\sum_{u\in G}\E_u e_u
+ &\le Z-X_{\rm tot}+\sigma_0(N-|G|)-\sigma_0\mathcal V,\\
+ \sum_{u\in G}\E_u z
+ &=\sum_s z_s t_s\le\tfrac32 X_{\rm tot}+\theta\mathcal V .
+\end{align*}
+The second estimate follows from
+$z_s(t_s-1)\le z_s^2/(4\theta)+\theta(t_s-1)^2$ and $z_s\le2\theta$.
+Similarly,
+\[
+ J_s(t_s-1)\le\frac{J_s^2}{6\Lambda\sigma_0}
+           +\frac32\Lambda\sigma_0(t_s-1)^2
+ \le\frac{J_s}{24}+\frac{17}{10}\sigma_0(t_s-1)^2,
+\]
+since $J_s\le 2\Lambda\delta=\Lambda\sigma_0/4$. Thus
+\begin{align*}
+ \sum_{u\in G}(X_u+2\E_u q_u)
+ &\le 2Z+2\sigma_0(N-|G|)-\tfrac15 X_{\rm tot}
+       -\big(2-2(4/15)^2\big)\sigma_0\mathcal V-\tfrac{25}{24} F,\\
+ \sum_{u\in G}\E_u J
+ &\le\tfrac{25}{24}\left(\Lambda Z+ F+\tfrac{\Lambda}{8}X_{\rm tot}\right)
+                    +\tfrac{17}{10}\sigma_0\mathcal V .
+\end{align*}
+The first line uses~\eqref{truncate}. Adding cancels $F$ and leaves
+negative coefficients on $X_{\rm tot}$ and $\mathcal V$. Since
+$2+25\Lambda/24=K$,
+\[
+ \sum_{u\in G} C_u\le KZ+2\sigma_0(N-|G|).
+\]
+Now $Z=\sum_{u\in G}g_u-\sigma_0|G|$. By~\eqref{extent},
+$|G|\ge(1-a)N$ and~\eqref{room},
+\[
+ \sum_{u\in G}(C_u+\tau g_u)
+ \le (K+\tau)\frac{1+a}{(1-a)^2}N
+                 -(K+2)\sigma_0|G|+2\sigma_0 N<h_*|G|.
+\]
+For the strict inequality, move all terms involving $|G|$ to
+the right, divide by $N$ and use $|G|/N\ge1-a$. The sufficient
+condition is exactly~\eqref{room}.
+Here $Y_u\ge X_u\ge0$ by~\eqref{extent}. Since $f_u,q_u$ are
+nonnegative, so are $F_u,J_u,C_u$.
+Fix a cell $u$ with $C_u+\tau g_u<h_*$. Since
+$0\le X_u\le C_u$ and $\tau g_u>0$, we have $X_u\le C_u<h_*<\theta$
+and $|\Omega_u|<(\theta/\tau)np$.
+
+\paragraph{Sampling an orthogonal pair.}
+Sample an ordered pair $(s,t)$ with probabilities
+\begin{equation}\label{sampling}
+                   w_u(s)w_u(t)a_s(t)/(ndk_u^2).
+\end{equation}
+These have both marginals $\mu_u$ by~\eqref{energy} and symmetry.
+Put
+\[
+            A_0=X_u+q_u(s)+q_u(t).
+\]
+Linearity and the common marginal give
+$\mathbb E[A_0+(J_s+J_t)/2]=C_u<h_*$.
+Markov's inequality for this nonnegative cost gives
+\begin{equation}\label{cheap}
+                A_0+(J_s+J_t)/2<\theta
+\end{equation}
+with probability greater than $(\theta-h_*)/\theta$.
+Discard the diagonal, of probability at most $1/k_u$ since
+$a_s(s)=d$ and $w_u(s)^2\le w_u(s)$. The remaining pairs of positive
+probability satisfying~\eqref{cheap} are orthogonal. Each has
+probability at most $1/(ndk_u^2)$. There are at least
+$(\theta-h_*)\sigma_0^2 n^2p/(2\theta)$ such pairs for large $p$,
+since $d/n\ge1/p$ and $k_u\ge\sigma_0 p$.
+
+In these pairs both $q$'s are below $\theta$. Hence both cells are
+grouped, and $pq_u(s)=k_s-h_{us}$ and $pq_u(t)=k_t-h_{ut}$.
+Since $\kappa_s,\kappa_t\ge\sigma_0>\theta$, both overlaps are
+positive and both groups are contained in $\Omega_u$.
+
+\paragraph{A projection inequality.}
+Write $A,B$ for the groups of $s,t$ and put
+\[
+  D=k_s,\quad b=\dim(W_t\cap W_s^\perp),\quad m=k_t-b,\qquad
+  D+b=(\sigma_0+\Delta)p .
+\]
+The number $m$ is the rank of the pairing. In particular $D+b$
+is symmetric in $s,t$. Taking the traces of $I-Q_u$ and $Q_u$
+on $W_t\cap W_s^\perp$ gives
+$b\le(k_t-h_{ut})+(k_u-h_{us})$, so $\Delta\le A_0$.
+
+For a sharper estimate we claim
+\begin{equation}\label{midpoint}
+             2(h_{us}+h_{ut}-k_u)\le m+h_{st}.
+\end{equation}
+The subspaces $W_t\cap W_s^\perp$ and $W_s\cap W_t^\perp$
+are orthogonal and their dimensions sum to $k_s+k_t-2m$ by
+adjoint rank symmetry. Let $\Pi$ project orthogonally onto
+the complement of their sum. Then $T_0=Q_s+Q_t-I$ vanishes on both
+subspaces, so $T_0\Pi=\Pi T_0=T_0$. Expand the squared Hilbert--Schmidt norm
+of $T_0-(2Q_u-I)\Pi$. Since $2Q_u-I$ is unitary,
+\[
+   2\tr((2Q_u-I)T_0)\le \tr \Pi+\tr T_0^2 .
+\]
+Substitute $\tr T_0=k_s+k_t-n$,
+$\tr \Pi=n-k_s-k_t+2m$ and $\tr T_0^2=n-k_s-k_t+2h_{st}$
+to obtain~\eqref{midpoint}.
+
+\paragraph{Outside mass.}
+Suppose $\Delta>\delta$. Then $A_0\ge\Delta>\delta$, so
+$\theta-A_0<\Lambda\delta$. From~\eqref{cheap},
+\[
+        J_s+J_t<2(\theta-A_0)<2\Lambda\delta ,
+\]
+so nonnegativity forces both $J_s$ and $J_t$ below their cap.
+By the formula for $A_0$ we have
+$(A_0-\Delta)p=m-(h_{us}+h_{ut}-k_u)$. Hence
+\eqref{midpoint} gives $m-h_{st}\le2(A_0-\Delta)p$.
+Since $k_s-m=(\Delta-X_t)p$, we obtain
+\[
+ k_s-h_{st}\le(2A_0-\Delta-X_t)p\le(2A_0-\delta)p.
+\]
+The same bound holds with $s,t$ interchanged.
+
+Put $\chi=(\theta-A_0)/\delta$, so $0<\chi<\Lambda$.
+For any $v\in G$ outside $\Omega_t$ we have $W_v\perp W_t$,
+so $h_{sv}\le k_s-h_{st}$. Thus $\rho_s(v)\le2A_0-\delta$
+there, also for $v\notin G$. This gives
+\[
+ f_s(v)\ge \chi \sigma_0,\qquad
+ F_s\ge \chi \sigma_0 R_s,\qquad R_s=\mu_s(\Omega_t^c),
+\]
+since $\Lambda\sigma_0+\sigma_0/2-4(2A_0-\delta)=8(\theta-A_0)$.
+Likewise put $R_t=\mu_t(\Omega_s^c)$, so $F_t\ge \chi \sigma_0 R_t$.
+
+Use the projector onto $W_s\oplus(W_t\cap W_s^\perp)$ in
+$\sum_vP_v=nI$. Its trace against $P_v$ is at most one
+on $\Omega_s$. Off $\Omega_s$ only the second summand contributes,
+at most $w_t(v)$. Hence
+\[
+  \sigma_0+\Delta\le g_s+\kappa_tR_t,\qquad
+  \sigma_0+\Delta\le g_t+\kappa_sR_s.
+\]
+In particular $Y_s+\sigma_0R_t+X_t/8\ge\delta$.
+For $R_t\le 1/8$ this follows from the first inequality.
+For larger $R_t$ the middle term alone suffices.
+Multiplication by $\chi$ yields
+\[
+      \Lambda Y_s+F_t+\Lambda X_t/8\ge \theta-A_0 .
+\]
+Interchange $s,t$ and add. Neither cap applies, so this gives
+$J_s+J_t\ge2(\theta-A_0)$, contrary to~\eqref{cheap}.
+
+We conclude that $D+b\le(\sigma_0+\delta)p<(\gamma+\delta)p$.
+This bound and $A,B\subseteq\Omega_u$ require only~\eqref{cheap}
+and $X_u<\theta$. Both properties extend to the entire product
+$A\times B$ even when some pairs have zero sampling probability.
+The cost in~\eqref{cheap} is constant on each product. Let $\mathcal Q$
+be the set of ordered group pairs satisfying this inequality. These products are disjoint
+even when the spans of distinct groups agree. Every orthogonal pair
+counted above belongs to exactly one such product, so
+\begin{align*}
+ \sum_{(A,B)\in\mathcal Q}|\{(x,y)\in A\times B:x\perp y\}|
+      &\ge\frac{(\theta-h_*)\sigma_0^2}{2\theta}n^2p,\\
+ 0<\sum_{(A,B)\in\mathcal Q}|A||B|
+      &\le|\Omega_u|^2\le\frac{\theta^2}{\tau^2} n^2p^2 .
+\end{align*}
+Averaging proves~\eqref{target} with
+$c=(\theta-h_*)\sigma_0^2\tau^2/(2\theta^3)$.
+\end{proof}
+
+\section{Symmetric squares of projected rays}\label{sec:rank}
+
+The rest of the proof gives a geometric statement which may be
+useful independently. Its assumptions refer only to points, linear
+subspaces and the Hermitian pairing. A ray is a one-dimensional
+complex subspace, represented by any nonzero vector on it.
+From the statement of Theorem~\ref{geometry} to the end of the proof
+of Theorem~\ref{geometry} in Section~\ref{sec:count}, symbols for
+constants and dimensions are local to the geometric argument, except
+in the paragraph following the remark below, which connects it to
+Section~\ref{sec:groups}.
+
+\begin{theorem}\label{geometry}
+Fix $\gamma,\delta>0$ with $8\delta<\gamma$ and let $p\to\infty$.
+Along this sequence let $A,B$ be finite sets of rays in a complex
+inner product space, each of size $p^{(\gamma+o(1))p}$. The sets
+and the space may vary with $p$. Assume the following conditions.
+\begin{enumerate}
+\item Each $j$-dimensional subspace contains at most $jp^{j-1}$
+members of each set for $j\ge1$.
+\item For every subset of $A$ spanning at least two dimensions,
+a hyperplane of its span contains at least a fraction $1/(2p)$
+of the subset.
+\item For every fixed $\eps>0$ and all sufficiently large $p$,
+each subspace of codimension at least $\eps p$ in $\spn A$
+contains at most $|A|/p^3$ members of $A$.
+\end{enumerate}
+If $D=\dim\spn A$ and $b=\dim(\spn B\cap(\spn A)^\perp)$ satisfy
+$D+b\le(\gamma+\delta)p$, then the number of ordered orthogonal
+pairs in $A\times B$ is $o(|A||B|/p)$.
+\end{theorem}
+
+\begin{remark}
+To see that the hypotheses occur in complex space, take integers $p$
+tending to infinity, $D=\lfloor\gamma p\rfloor$ and $A=B$ the rays
+of $\{1\}\times\{1,\ldots,p\}^{D-1}$. On an affine subspace of
+dimension $j-1$ some $j-1$ coordinates determine all the others,
+so a $j$-space contains at most $p^{j-1}$ of these rays.
+A nonconstant coordinate on a subset has a level containing at least
+a fraction $1/p$, giving condition~2. Here $b=0$ and all inner
+products are positive.
+
+The analogue over prime fields with the ordinary dot product fails.
+For prime $p$ take all rays of $\mathbb F_p^D$ for both sets.
+A $j$-space has $(p^j-1)/(p-1)\le jp^{j-1}$ rays.
+The probability that a random hyperplane in a $j$-space contains
+a fixed ray is $(p^{j-1}-1)/(p^j-1)\ge1/(p+1)$ for $j\ge2$,
+so averaging gives condition~2. In both examples subspaces of
+codimension $i$ contain at most a fraction $p^{-i}$ of the rays.
+But the orthogonality density in the prime-field example is
+$(p^{D-1}-1)/(p^D-1)\sim1/p$. The proof over $\C$ uses positivity
+in the weighted line estimate below.
+\end{remark}
+
+Lemma~\ref{groups} supplies the stated sizes for both groups in
+Proposition~\ref{pair}, even if the two groups coincide. Conditions
+1 and 2 follow from Lemma~\ref{base}. For condition 3,~\eqref{generic}
+gives $e^{-\eps p/a}=o(p^{-C})$ for each fixed $\eps,C>0$.
+Proposition~\ref{pair} also gives the dimension bound. Thus the
+theorem contradicts Proposition~\ref{pair}. We prove the theorem
+in Sections~\ref{sec:rank}--\ref{sec:count}. 
+
+We now prove Theorem~\ref{geometry} using its three hypotheses.
+Here $\gamma,\delta$ are arbitrary subject to $0<8\delta<\gamma$.
+Suppose to the contrary that along a subsequence
+\begin{equation}\label{positive}
+ D+b\le(\gamma+\delta)p,\qquad
+    |\{(x,y)\in A\times B:x\perp y\}|\ge c|A||B|/p
+\end{equation}
+for fixed $c>0$. We refer to condition~1 as the mass bound.
+In applying condition~3 to a uniform point $X$ on any subset of
+$A$ of size at least $c|A|/(2p)$ we will use the consequence
+\begin{equation}\label{thin}
+      \Pr(X\in V)\le 2/(cp^2)
+      \quad\text{if}\quad \operatorname{codim}_{\spn A} V\ge\eps p .
+\end{equation}
+It holds for every fixed $\eps>0$ and all sufficiently large $p$.
+
+Work in
+$\mathcal H=\spn A$. For a subspace $R\subseteq\mathcal H$, write
+$[x]_R$ for the image ray in $\mathcal H/R$, identified with
+$R^\perp$ inside $\mathcal H$, using a separate symbol at zero.
+We shall need estimates uniform over the allowed kernels $R$. Throughout this and the next section fix $0<\kappa<\gamma$
+and assume $l=\dim R\le(\gamma-\kappa)p$.
+
+Let $X$ be uniform on any subset of $A$ of size at least
+$c|A|/(2p)$. Let $\mu$ be the law of $Y=[X]_R$. Each atom of
+$\mu$, including zero, is at most $p^{-\kappa p/2}$ for large $p$,
+by~condition~1 in at most $l+1$ dimensions. For a nonzero ray
+$u$ in the quotient, denote its symmetric square by $v_u$, using
+a unit representative. Changing its phase only multiplies the
+tensor by a scalar of modulus one.
+
+Here is a finite estimate valid for arbitrary projections. Put
+$P=\max\{2,\lceil p\rceil\}$. Use any nonzero representatives
+of the rays.
+
+\begin{lemma}\label{finiteRank}
+Assume $p>0$ and conditions 1 and 2 of Theorem~\ref{geometry}.
+Let $S$ be a nonempty subset of $A$, spanning a
+$j$-space $W$, and let $Q$ be any linear map on the ambient space.
+Put $h=\dim(W\cap\ker Q)$. For any integer $m\ge0$,
+\[
+ |S|\ge 2^j P^{h+m}\quad\Longrightarrow\quad
+ \dim\spn\{Qx\otimes Qx:x\in S\}\ge m(m+1)/2.
+\]
+\end{lemma}
+\begin{proof}
+Induct on $j$, the claim for $m=0$ being immediate. For $m\ge1$
+there are at least two rays, so $j\ge2$ by condition 1.
+By condition 2 choose a hyperplane $\ker f$ in $W$ with
+$|S\cap\ker f|\ge |S|/(2P)$. Set $T=S\cap\ker f$ and write
+$W'=\spn T$, $j'=\dim W'<j$ and $h'=\dim(W'\cap\ker Q)$.
+
+If $|T|\ge |S|/2$ or $h'<h$, then $|T|\ge2^{j'}P^{h'+m}$ and
+induction suffices. Otherwise $W\cap\ker Q=W'\cap\ker Q\subseteq
+\ker f$, so $f$ factors through a linear functional on $QW$.
+Working in $QW\otimes QW$, contracting the first tensor
+factor with this functional kills all tensors from $T$, and sends
+each tensor from $U=S\setminus T$ to $f(x)Qx$, with $f(x)\ne0$.
+In particular the increase in rank from $T$ to $S$ is at least
+$\dim Q(\spn U)$.
+
+We have $|U|\ge 2^{j-1}P^{h+m}$. Hence $\dim\spn U\ge h+m$
+by condition~1 of Theorem~\ref{geometry}. Indeed $U$ is nonempty,
+and if $k=\dim\spn U<h+m$, then $1\le k\le j\le 2^{j-1}$.
+Thus $|U|\le kP^{k-1}\le 2^{j-1}P^{h+m-2}$, a contradiction.
+Thus
+$\dim Q(\spn U)\ge m$. Finally,
+$|T|\ge2^{j'}P^{h'+m-1}$, so the retained rank is at least
+$m(m-1)/2$ by induction. Adding the two estimates proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{rank}
+For large $p$, in any subspace of dimension less than
+$\kappa^2 p^2/8$, the symmetric squares $v_u$ of nonzero rays have
+$\mu$-mass at most $p^{-\kappa p/8}$.
+\end{lemma}
+\begin{proof}
+If no sampled ray projects to a nonzero ray of the specified
+type, the mass is zero. Otherwise apply Lemma~\ref{finiteRank}
+to this preimage and to projection along $R$, with
+$m=\lfloor 2\kappa p/3\rfloor$. For any subset of the original
+rays we have $j\le D=O(p)$ and $h\le l\le(\gamma-\kappa)p$.
+Thus $\log_p(2^j P^{h+m})\le(\gamma-\kappa/3)p+o(p)$.
+Any set of at least $p^{(\gamma-\kappa/4)p}$ original rays
+therefore gives rank at least $m(m+1)/2>\kappa^2p^2/8$.
+Divide the resulting bound on the preimage by the support size
+$p^{(\gamma+o(1))p}$ of $X$ to conclude.
+\end{proof}
+
+Dvir and Gopi~\cite{DG} use a Veronese embedding to turn
+collinearity into linear dependence. Here we use the quadratic
+embedding and estimate the mass remaining on each line after
+marking two points. For background on radial isotropic position
+see Barthe~\cite{Barthe} and Artstein-Avidan, Kaplan and
+Sharir~\cite{AKS}. We give a direct proof of the one-sided
+approximate estimate needed here for complex tensors.
+
+\begin{lemma}\label{balance}
+Let $v_i$ be nonzero vectors in a finite-dimensional complex inner
+product space and $w_i\ge0$ on a finite index set $F$, with
+$\sum_i w_i=1$. Suppose that
+\[
+  \sum_{i\in U}w_i\le\lambda\dim\spn\{v_i:i\in U\}
+                             \qquad(U\subseteq F).
+\]
+For every $\eps>0$ there is an invertible linear map $T$ such that
+$u_i=Tv_i/\|Tv_i\|$ satisfy
+\[
+   \sum_i w_i|\langle x,u_i\rangle|^2\le\lambda+\eps
+                              \qquad(\|x\|=1).
+\]
+\end{lemma}
+\begin{proof}
+The full set has mass one, so $\lambda>0$.
+First use just the subset inequalities, without normalizing the
+weights. Given $f_i\ge0$, there is a basis of the span indexed by
+$S\subseteq F$ with $\sum_i w_i f_i\le\lambda\sum_{i\in S} f_i$.
+Induct on $|F|$, starting with the empty set. Choose $j$ minimizing
+$f_j$. Apply induction to $F\setminus\{j\}$ with values $f_i-f_j$
+to get $S'$, then extend this basis to a basis $S$ of the original
+span chosen from the family. The inequality for $U=F$ gives
+\[
+  \sum_i w_i f_i\le
+  \lambda\sum_{i\in S'}(f_i-f_j)+\lambda |S| f_j
+  \le\lambda\sum_{i\in S} f_i ,
+\]
+where the last step uses $f_i\ge f_j$ on $S\setminus S'$.
+
+For an invertible contraction $T$ maximize, up to arbitrary precision,
+\[
+   \Phi(T)=\sum_i w_i\big(\log\|v_i\|-\log\|Tv_i\|\big)
+                             +\lambda\log|\det T|.
+\]
+This is bounded above. In fact apply the first observation to the
+nonnegative logarithmic differences. Complete the selected vectors
+by adjoining unit vectors to obtain an ambient basis with matrix
+$M_S$ in orthonormal coordinates.
+Bound $|\det(TM_S)|$ by the product of its column norms and divide
+by $|\det M_S|>0$. Thus $|\det T|\le C_S\prod_{i\in S}\|Tv_i\|$,
+since the norms of the other columns do not increase. The constant may depend on the chosen
+completion, fixed once for each of the finitely many $S$. Hence
+$\Phi(T)\le\lambda\max_S(\log C_S+\sum_{i\in S}\log\|v_i\|)$,
+and $\Phi(I)=0$.
+
+Choose $0<t\le1/2$ with $(2+5\lambda)t\le\eps$. Take $T$ within
+$t^2$ of the supremum. For any unit $x$ put $U=I-txx^*$. This is
+an invertible contraction with determinant $1-t$ and
+\[
+  \|UTv_i\|^2/\|Tv_i\|^2=1-(2t-t^2)|\langle x,u_i\rangle|^2 .
+\]
+Using $\log z\le z-1$ and $\Phi(UT)-\Phi(T)\le t^2$ gives
+\[
+  (2t-t^2)\sum_i w_i|\langle x,u_i\rangle|^2
+       \le 2t^2-2\lambda\log(1-t)
+       \le 2t^2+2\lambda(t+2t^2).
+\]
+The last step uses $-\log(1-t)\le t/(1-t)$. Subtract
+$(2t-t^2)\lambda$ and use $2t-t^2\ge t$ to conclude.
+\end{proof}
+
+\begin{lemma}\label{lines}
+Let $\nu$ be a probability on finitely many nonzero complex rays.
+Assume that the mass of rays whose symmetric squares belong to
+any $j$-dimensional subspace is at most $\lambda j$ for $j\ge1$.
+Partition the support into $I,J$ with
+$\nu(i)\le\nu(j)$ whenever $i\in I$, $j\in J$.
+On each projective line $L$ through at least two support points,
+mark the two heaviest members of $L\cap J$, or all of them if
+there are fewer. Fix all ties once per line. Put $s_L=\nu(L\cap I)$
+and let $t_L$ be the mass of the unmarked members of $L\cap J$. Then
+\[
+                            \sum_L s_L t_L\le\lambda .
+\]
+\end{lemma}
+\begin{proof}
+Give the finite-dimensional span of the symmetric squares any
+Hermitian inner product. Each nonempty subset spans a space of
+dimension $j\ge1$, so its mass is at most $\lambda j$.
+The empty subset has mass zero. Apply Lemma~\ref{balance} to the
+symmetric squares with $w_i=\nu(i)$. Take $x=u_j$ and average in $j$. The sum of
+$w_iw_j|\langle u_i,u_j\rangle|^2$ over all ordered pairs is at most
+$\lambda+\eps$. On any one line the transformed unit vectors still
+span at most three dimensions. Indeed the original tensors are
+symmetric squares on a two-space, and the same map $T$ works on
+every line.
+
+Fix $L$ with $t_L>0$ and let $h$ be the largest unmarked mass
+in $L\cap J$. On this line alone cap the weights at $h$,
+writing $c_i=\min\{w_i,h\}$. No member of $I$ is affected and
+there are exactly two marked points, both now of weight $h$.
+Thus $W=\sum_{i\in L}c_i=s_L+t_L+2h$.
+The sum over distinct ordered pairs on $L$, with the original
+weights, is at least
+\[
+ \tr\left(\left(\sum_{i\in L}c_i u_i u_i^*\right)^2\right)
+           -\sum_{i\in L} c_i^2
+ \ \ge\ W^2/3-hW\ \ge\ s_Lt_L .
+\]
+The first inequality on the right uses Cauchy--Schwarz on at
+most three nonzero eigenvalues. For the last, put $r=t_L-h\ge0$.
+The difference is $((s_L-r/2)^2+3r^2/4+3hr)/3$.
+Distinct lines use disjoint ordered pairs of different points,
+and the omitted diagonal terms are nonnegative.
+The masses $s_L,t_L$ are independent of $T$ and $\eps$.
+Summing and then sending $\eps$ to zero proves the lemma.
+\end{proof}
+
+
+\section{Choosing a direction of small entropy loss}\label{sec:light}
+
+Use entropy $\HH$ in base $p$. For a random ray $X$ supported on
+$A$ write $H(R)=\HH([X]_R)$. First we record two estimates valid
+for \emph{any} law of $X$ on this finite set. For subspaces $R,S$,
+\begin{equation}\label{twoentropy}
+ H(R+S)+H(R\cap S)\le H(R)+H(S)+\Pr(X\in R+S)\log_p |A| .
+\end{equation}
+Indeed, the pair of projections modulo $R$ and $S$ determines the
+projection modulo $R+S$, which is a function of either component.
+The joint entropy plus $H(R+S)$ is at most $H(R)+H(S)$ by
+conditioning on that common function and using subadditivity.
+Furthermore the pair determines $[X]_{R\cap S}$ outside $R+S$.
+If $x'\equiv c x\bmod R$ and $x'\equiv d x\bmod S$, then
+$(c-d)x\in R+S$. Hence $c=d$ whenever $x\notin R+S$.
+The exceptional event is detectable from the pair and costs at most
+$\log_p |A|$ conditionally. This proves~\eqref{twoentropy}.
+
+Let $x_1,\ldots,x_m$ be independent modulo $R$ and put
+$R_0=R$, $R_i=R+\spn\{x_1,\ldots,x_i\}$. Apply~\eqref{twoentropy}
+to $R_{i-1}$ and $R+\C x_i$, which meet in $R$. This gives
+\[
+ H(R)-H(R+\C x_i)\le H(R_{i-1})-H(R_i)+\Pr(X\in R_i)\log_p |A|.
+\]
+Summing, using $R_i\subseteq R_m$ and $H(R_m)\ge0$, gives
+\begin{equation}\label{chainexact}
+  \sum_{i=1}^m (H(R)-H(R+\C x_i))
+          \le H(R)+m\Pr(X\in R_m)\log_p |A| .
+\end{equation}
+
+Return to $X$ uniform on a subset of $A$ of size at least
+$c|A|/(2p)$ and $l=\dim R\le(\gamma-\kappa)p$.
+For a nonzero projected ray $u$ write $Y\bmod u$ for the further
+projection of $Y=[X]_R$ along $u$, again using a single value at zero.
+For $u=[x]_R\ne0$, the loss
+$H(R)-H(R+\C x)$ is the conditional entropy of $Y$ given
+$Y\bmod u$. Each nonzero fibre lies on a projective line through
+$u$, excluding $u$.
+
+\begin{lemma}\label{light}
+For fixed $\kappa>0$ as above and any fixed $\sigma>0$ there is
+$z>0$ such that, for all large $p$, at least a fraction $z$ of
+the choices of $x$ under the law of $X$ lie outside $R$ and give
+\[
+                      H(R)-H(R+\C x)\le\sigma.
+\]
+The bounds are uniform over $R$ and the law of $X$ in
+Section~\ref{sec:rank}.
+\end{lemma}
+\begin{proof}
+Write $\mu$ for the law of $Y$. Set $a_0=4\gamma/\kappa$ and fix
+$0<\alpha<1/2$ with $\alpha a_0<\sigma/2$. Let $c_0=\alpha/2$.
+First condition $Y$ on any event in its values of mass at least
+$c_0$. For this conditioned law the loss from projection along $u$
+is at most $a_0$
+for all but $o(1)$ of the original pivot distribution $\mu$.
+We include the zero pivot among the exceptions.
+Otherwise, along some sequence a positive fraction of the pivots
+would have larger loss. Choose $m=\lfloor\kappa p/2\rfloor$
+independent bad directions greedily. This is possible since the
+span of any such list lifts into dimension at most
+$(\gamma-\kappa/2)p$ and has exponentially small $\mu$-mass
+by~condition~1. Lift the conditioning event to $X$ and use
+\eqref{chainexact} for this new law. The exceptional probability
+increases by a factor at most $1/c_0$, so $ma_0$ is bounded above
+by $(\gamma+o(1))p+o(1)$, a contradiction.
+
+Take the lightest nonzero atoms in order until the resulting set
+$I$ has mass at least $\alpha$. Its mass is $\alpha+o(1)$ by the
+atom bound, which also makes the zero mass negligible. Write $J$
+for the other nonzero atoms. Draw $u\sim\mu_I$, $v\sim\mu_J$
+independently, using the corresponding conditional laws.
+
+Apply Lemma~\ref{lines} to the law $\nu$ of $Y$ conditioned on being
+nonzero. By Lemma~\ref{rank}, $\lambda=8/(\kappa^2 p^2)$ works.
+Indeed $\nu\le2\mu$ for large $p$, so for $1\le j<\kappa^2p^2/8$
+the mass is at most $2p^{-\kappa p/8}$ and for larger $j$ the
+trivial bound suffices. The two draws lie on a unique line since
+$I,J$ are disjoint. The probability that $v$ is unmarked there is
+\[
+            \frac{\sum_L s_Lt_L}{\nu(I)\nu(J)}=O(p^{-2}).
+\]
+Given $u$ and $v\bmod u$, the line is determined. A binary flag
+indicates whether $v$ is marked. If marked, it is one of at most
+two choices. Thus the loss for the law $\mu_J$, averaged over
+$u\sim\mu_I$, is at most
+$2\log_p 2+O(p^{-2})\log_p |A|=o(1)$.
+
+For all but $o(1)$ of the pivot mass in $I$, the loss on $I$ is
+at most $a_0$ by the first argument and that on $J$ is $o(1)$
+by Markov's inequality. The full loss is at most their weighted
+sum plus $\log_p3$ to specify $I,J$ or zero.
+Here $\mu(I)=\alpha+o(1)$ and $\mu(I)\ge c_0$, so the first
+argument applies to $I$ and the full loss is at most
+$\alpha a_0+o(1)<\sigma$.
+This proves the lemma with $z=\alpha/2$.
+\end{proof}
+
+
+\section{Choosing common neighbors}\label{sec:choose}
+
+Put $\mathcal H=\spn A$. Let $X$ be uniform on a subset of $A$
+of size at least $c|A|/(2p)$. Write $H(R)=\HH([X]_R)$, in base $p$.
+We use two elementary properties. First, for sufficiently large $p$,
+\begin{equation}\label{fib}
+         H(0)-H(R)\le\dim R+2.
+\end{equation}
+Indeed, every fibre lies in at most $\dim R+1$ dimensions, so
+condition~1 gives the bound since $D=O(p)$ and $D+1\le p^2$.
+Second, for subspaces of $\mathcal H$ with $\dim(R+S)\le D-\eps p$,
+where $\eps>0$ is fixed, we have uniformly
+\begin{equation}\label{sub}
+ H(R+S)\le H(R)+H(S)-H(R\cap S)+o(1).
+\end{equation}
+This follows from~\eqref{twoentropy} and~\eqref{thin}, since
+$\Pr(X\in R+S)\le2/(cp^2)$ and $\log_p |A|=O(p)$.
+
+Put
+\begin{equation}\label{choice}
+ q=\lfloor\gamma p/8\rfloor,\qquad T=D-5q,\qquad
+ C=8/3,\qquad \zeta=10/7.
+\end{equation}
+Lemma~\ref{step} below uses $5\zeta+8/9>8$, that is $\zeta>64/45$, and
+\eqref{deficit} uses $3-(C-1)-8/9-(\zeta-1)>0$, that is $\zeta<13/9$.
+The choice $\zeta=10/7$ leaves the margins $2/63$ and $1/63$.
+By~condition~1 and~\eqref{positive}, $D\ge 8q-o(p)$ and
+$D\le8q+\delta p+O(1)$. Since $\delta<\gamma/8$, we have
+\begin{equation}\label{slack}
+  T\ge 2q,\qquad D\le9q-\Omega(p),\qquad q-\delta p=\Omega(p).
+\end{equation}
+We will take $T+q$ pivots. For the last $q$ we need almost all
+choices to be acceptable. Until then a fixed positive fraction
+will suffice. We keep track of the entropy lost in subspaces
+containing the pivots already chosen.
+
+Fix $0<\sigma\le 1/10000$, and write $u_+=\max(u,0)$. At step
+$t$ allow a loss
+\begin{equation}\label{ramp}
+ L_t=2+\sigma t+
+ \begin{cases}
+  2(t+2q-T)_+^2/(9q),&t<T,\\
+  8q/9+\zeta(t-T),&t\ge T .
+ \end{cases}
+\end{equation}
+For $t<T$ put $v=4(t+2q-T)_+/(9q)$, and for $t\ge T$ put $v=\zeta$.
+Then $L_{t+1}-L_t\ge\sigma+v$, since the two formulas agree at $T$
+and the quadratic part is convex. Put $\lambda=(C+v)/2$. The
+reason for the quadratic allowance is the inequality
+\begin{equation}\label{budget}
+               L_t+\lambda(D-q-t)\ge2+8q\qquad(0\le t\le T+q).
+\end{equation}
+Indeed, for $t\le T-2q$ one has $\lambda=4/3$ and $D-q-t\ge6q$.
+For $T-2q<t<T$ set $y=(t+2q-T)/(6q)$. The quadratic cost is
+$8qy^2$, $\lambda=4(1+y)/3$ and $D-q-t=6q(1-y)$, giving equality
+after dropping $\sigma t$. For $t\ge T$ we have $\lambda=43/21>\zeta$.
+After dropping $\sigma t$ the left side is smallest at $T+q$,
+where it is $2+(8/9+\zeta+3\lambda)q>2+8q$.
+
+At a subspace $V$ of dimension $t$ we maintain
+\begin{equation}\label{inv}
+ H(0)-H(W)\le L_t+C(\dim W-t)
+ \quad\text{for all }V\subseteq W\subseteq\mathcal H,\quad
+                       \dim W\le t+q.
+\end{equation}
+The initial case $V=0$ follows from~\eqref{fib}. Indeed $T\ge2q$
+gives $(2q-T)_+=0$ and hence $L_0=2$.
+
+\begin{lemma}\label{step}
+Let $V$ satisfy~\eqref{inv}, $0\le t<T+q$. Call $x$ acceptable if
+$x\notin V$ and $V+\C x$ satisfies~\eqref{inv} at $t+1$.
+For all sufficiently large $p$ the fraction of acceptable $x$
+under the law of $X$ is at least a fixed $z>0$ if $t<T$, and is
+$1-o(1)$ if $t\ge T$. Both estimates are uniform over $V$ and
+the stated laws of $X$.
+\end{lemma}
+\begin{proof}
+Choose $R\supseteq V$ of maximum possible dimension $l$ subject to
+\[
+  R=V\quad\text{or}\quad H(0)-H(R)\ge L_t+\lambda(l-t).
+\]
+We claim $l\le D-q-\Omega(p)$. This holds when $R=V$ since
+$t\le T+q=D-4q$. Otherwise, by~\eqref{fib} and~\eqref{budget},
+\[
+ (\lambda-1)(D-q-l)
+ \ \ge\ L_t+\lambda(D-q-t)-(D-q)-2
+ \ \ge\ 9q-D .
+\]
+Use~\eqref{slack} and $1<\lambda<C$. In particular
+$l\le(\gamma-\kappa)p$ for some fixed $\kappa>0$.
+
+For $R=V$ put $s=L_t-H(0)+H(V)\ge0$. Otherwise put $s=0$.
+In either case
+\begin{equation}\label{closure}
+ H(0)-H(R)\ge L_t-s+\lambda(l-t).
+\end{equation}
+Moreover~\eqref{inv} holds with $L_t-s$ in place of $L_t$
+for every indicated $W$ contained in $R$. When $R=V$ the only
+such $W$ is $V$.
+
+Let $x\notin R$ be unacceptable. Some $S$ containing $V+\C x$,
+of dimension at most $t+1+q$, violates~\eqref{inv} at $t+1$.
+Put $j=\dim(R+S)-l\ge1$. Since $V\subseteq R\cap S$ we have
+$j\le q+1$, and $\dim(R\cap S)=\dim S-j\le t+q$.
+Thus~\eqref{sub} applies to $R,S$ since $l+j\le D-\Omega(p)$.
+Subtract the bound for $R\cap S$ from the strict violation for $S$
+and apply~\eqref{sub} to obtain, for large $p$,
+\begin{equation}\label{cost}
+ H(R)-H(R+S)>
+ C(j-1)+v+s+\sigma/2 .
+\end{equation}
+If $j\ge2$ then
+$C(j-1)+v-\lambda j=(C-v)(j-2)/2\ge0$. Adding~\eqref{closure} shows that $R+S$
+qualifies in the definition of $R$, contradicting maximality.
+Thus $j=1$ and $R+S=R+\C x$.
+
+For $t<T$ use Lemma~\ref{light} with tolerance $\sigma/2$ at $R$.
+Each pivot it gives is acceptable by~\eqref{cost}. Now suppose
+$t\ge T$ and that along a subsequence a positive fraction of the
+pivots are unacceptable. Choose a sufficiently small fixed $\nu>0$
+and put $m=\lfloor D-l-\nu p\rfloor$. We may take $m=\Omega(p)$.
+By~\eqref{thin}, $\Pr(X\in R)=O(p^{-2})$, so a positive fraction
+are unacceptable and outside $R$. Every span of at most $m$
+directions in the quotient lifts to a space of codimension at
+least $\nu p$ in $\mathcal H$, hence of probability $O(p^{-2})$
+by~\eqref{thin}. We can therefore choose $m$
+unacceptable pivots independent modulo $R$.
+
+Apply~\eqref{chainexact} to these pivots. Each costs more than $\zeta+s$
+and the final exceptional term is $O(1)$, since it is at most
+$m\cdot O(p^{-2})\log_p|A|$. By~\eqref{closure},
+$H(0)=8q+o(p)$ and~\eqref{ramp},
+\[
+ m(\zeta+s)\le 8q-8q/9-\zeta(t-T)+s-\lambda(l-t)+o(p).
+\]
+Since $ms\ge s$, $m\ge D-l-\nu p-1$ and
+\[
+ \zeta(D-l)+\lambda(l-t)+\zeta(t-T)
+ =\zeta(D-T)+(\lambda-\zeta)(l-t)\ge\zeta(D-T),
+\]
+this requires
+$\zeta(D-T)+8q/9\le8q+\zeta\nu p+o(p)$. But $D-T=5q$ and
+$5\zeta+8/9-8=2/63>0$, impossible for small enough $\nu$.
+The same argument applies to every violating sequence and
+therefore gives uniformity.
+\end{proof}
+
+
+\section{Counting the remaining hyperplanes}\label{sec:count}
+
+For $y\in B$, let $N(y)=\{x\in A:x\perp y\}$. By~\eqref{positive},
+the set $B_0$ of $y$ with $|N(y)|\ge c|A|/(2p)$ has size at least
+$c|B|/(2p)$. For these $y$ let $H_y$ be the entropy function above
+with $X$ uniform on $N(y)$. The sets $N(y)$ stay fixed throughout.
+
+Start with $V_0=0$ and $B_0$. We build $t$ independent pivots
+spanning $V_t\subseteq\mathcal H$ and a set
+$B_t\subseteq B_0\cap V_t^\perp$ such that~\eqref{inv} holds
+for $V_t$ for every $y\in B_t$. At each step we retain at least
+$\beta|B_t|/p$ elements of $B_t$. Here $\beta=\min\{zc/2,cu_0/8\}$,
+where $z$ is given by Lemma~\ref{step}. We may take
+$\xi=\gamma/2000$ in~\eqref{deficit} below, so that
+$u_0=\min\{1/2,\xi/(2\gamma)\}$ and $\beta$ are fixed before
+the induction.
+Consequently, uniformly up to $t=T+q$,
+\begin{equation}\label{many}
+                       \log_p|B_t|\ge\gamma p-t-o(p).
+\end{equation}
+Indeed $T+q=O(p)$ and the fixed factors cost $O(p/\log p)$
+in base-$p$ logarithms.
+
+Write $M_t=\spn(\Pi_\mathcal H B_t)$, $R_t=M_t^\perp$ inside
+$\mathcal H$, $k_t=\dim R_t$ and $m_t=D-k_t$.
+Since $V_t\subseteq R_t$ and projection into $\mathcal H$ has
+kernel dimension $b$ on $\spn B$,~condition~1 and~\eqref{many}
+give
+\begin{equation}\label{rankbound}
+    \gamma p-t-o(p)\le m_t+b+O(1),\qquad
+                   t\le k_t\le t+\delta p+o(p)
+\end{equation}
+by~\eqref{positive}. In particular $k_t\le t+q$ and $m_t\ge2$
+for large $p$ by~\eqref{choice}--\eqref{slack}.
+
+At step $t$ write $\Gamma_x=\Gamma_x(t)$ for the set of $y\in B_t$ with
+$x\in N(y)$ for which $x$ is acceptable at $V_t$ in the sense
+of Lemma~\ref{step} for $H_y$. When $t<T$ the lemma gives
+$\sum_{x\in A}|\Gamma_x|\ge zc|A||B_t|/(2p)$. Take a pivot $x$ with at
+least the average number, and put $V_{t+1}=V_t+\C x$ and
+$B_{t+1}=\Gamma_x$. Acceptability ensures $x\notin V_t$ and $x\perp y$ for each
+surviving $y$. This proves the required conditions through $T$.
+
+For $T\le t<T+q$ we will force $k_{t+1}\ge k_t+2$.
+Since $V_t\subseteq R_t$ and $k_t\le t+q$, every $y\in B_t$
+satisfies
+\begin{align}
+ H_y(R_t)-m_t
+ &\ge H_y(0)-L_t-C(k_t-t)-D+k_t\nonumber\\
+ &\ge 3q+(t-T)-(C-1)q-L_t-o(p)\nonumber\\
+ &\ge \big(3-(C-1)-8/9-(\zeta-1)\big)q-\sigma t-o(p)
+ \ \ge\ \xi p \label{deficit}
+\end{align}
+with $\xi=\gamma/2000$. Here $H_y(0)=8q+o(p)$ uniformly,
+$D=T+5q$ and $\zeta>1$. The last coefficient of $q$ is $1/63$.
+By~\eqref{choice} and~\eqref{slack},
+$t\le T+q=D-4q\le5q$. Since $\sigma\le1/10000$, the gap is at least
+$(1/63-5/10000)q-o(p)>\gamma p/2000$ for large $p$,
+using $q=\gamma p/8+O(1)$.
+
+
+\Needspace{8\baselineskip}
+With $u_0$ already chosen, fix $0<c_1<cu_0/4$ independently of $t$.
+Count the
+nonzero directions $[x]_{R_t}$ for which \emph{some} representative
+$x\in A$ has both of the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item $|\Gamma_x|\ge c_1|B_t|/p$.
+\item No subspace of codimension two in $M_t$ contains the
+projections of at least half the members of $\Gamma_x$.
+\end{enumerate}
+There are at most $(2p/c_1)^{m_t-1}$ such directions. Indeed,
+fix a witnessing $x$ for each direction. Draw $m_t-1$ elements of
+$B_t$ independently and uniformly. The probability of extending
+an independent list of fewer than $m_t-1$ projections from $\Gamma_x$
+by one more from $\Gamma_x$ outside the current span is at least
+$c_1/(2p)$, by (i) and (ii). The resulting hyperplane in $M_t$
+determines $[x]_{R_t}$, because its members are perpendicular
+to that direction. Success events for distinct directions are
+therefore disjoint.
+
+Adjoin zero to the counted directions. For each $y\in B_t$ a
+fixed fraction of $x\in N(y)$ must project outside this list by
+\eqref{deficit}. More explicitly, if that fraction is $u$, a
+flag and the list bound give
+\[
+ H_y(R_t)\le\log_p 2+\log_p(1+(2p/c_1)^{m_t-1})+u\log_p |A|
+            \le m_t+o(p)+u(\gamma+o(1))p.
+\]
+Thus $u\ge u_0$ for all large $p$. By Lemma~\ref{step} at least a fraction
+$u_0/2$ of the neighbors are also acceptable and outside the
+list. Counting such pairs gives an $x$
+outside the list with $|\Gamma_x|\ge cu_0|B_t|/(4p)$. For this $x$,
+(i) holds and (ii) fails. Retain the members of $\Gamma_x$ whose
+projections lie in the resulting codimension-two space as
+$B_{t+1}$, and put $V_{t+1}=V_t+\C x$. We have preserved
+\eqref{inv}, retained at least $cu_0|B_t|/(8p)$ elements and
+increased $k_t$ by at least two.
+
+At the end $k_{T+q}\ge T+2q$, contradicting~\eqref{rankbound}
+since $q-\delta p=\Omega(p)$. This proves Theorem~\ref{geometry}. \hfill$\square$
+
+\paragraph{Conclusion of Theorem~\ref{main}.}
+By~\eqref{crude}, $p\to\infty$ as $n\to\infty$.
+If the asserted limit superior failed, a subsequence would
+satisfy~\eqref{setting}, contradicting Theorem~\ref{geometry}
+and Proposition~\ref{pair}.
+
+Finally fix $c_*>1145/1241$. When $Q_{\max}(n)=0$ the asserted
+bound is immediate for large $n$. Otherwise
+$r=Q_{\max}(n)>0$ is attained since $r\le n-1$.
+For all large such $n$, $\log n<c_* p\log p$, since infinitely
+many violations would contradict the limit superior. Put $\mathcal L=\log\log n$ and
+$w=(\log n)/(c_*p)$. Then $w+\log w<\mathcal L-\log c_*$. For each
+$\varepsilon>0$, the number $w_0=\mathcal L-\log\mathcal L-\log c_*$ is at least
+$\mathcal Le^{-\varepsilon}$ for large $n$. If $w>w_0+\varepsilon$,
+then $\log w>\log\mathcal L-\varepsilon$, contradicting the bound on
+$w+\log w$. Thus $w\le w_0+\varepsilon$ eventually for every
+fixed $\varepsilon>0$, yielding the last assertion of
+Theorem~\ref{main}. \hfill$\square$
+
+\section{Scope of the formal checks}\label{sec:lean}
+
+The Lean~\cite{Lean} development proves an equivalent uniform
+form of Theorem~\ref{main}. For the geometric part, it proves the following
+uniform estimate for complex rays in finite-dimensional spaces and,
+from it, the limit form of Theorem~\ref{geometry} for
+finite-dimensional ambient spaces.
+
+\begin{theorem}\label{uniform}
+Fix $\gamma,\delta,c>0$ with $8\delta<\gamma$. There is an
+$\eta>0$ such that the following holds for all sufficiently large real
+$p$. Let $A,B$ be nonempty finite sets of rays in a finite-dimensional
+complex inner product space, put $\mathcal H=\spn A$,
+$D=\dim\mathcal H$, $b=\dim(\spn B\cap\mathcal H^\perp)$, and assume
+\[
+  (\gamma-\eta)p\le\log_p|A|\le(\gamma+\eta)p,\qquad
+  (\gamma-\eta)p\le\log_p|B|,\qquad
+  D+b\le(\gamma+\delta)p .
+\]
+Assume the subspace bound~\eqref{mass} for both sets and the
+hyperplane condition of Theorem~\ref{geometry} for $A$.
+Assume that each subspace of $\mathcal H$ of codimension at least
+$\eta p/2$ contains at most $|A|/p^3$ rays of $A$. Then the number of ordered
+orthogonal pairs in $A\times B$ is strictly less than $c|A||B|/p$.
+\end{theorem}
+
+\begin{proof}
+Suppose there were no such $\eta$. For $\eta_i=1/i$ take a
+counterexample with $p_i\ge i+1$. Retain the
+$\lceil p_i^{(\gamma-\eta_i)p_i}\rceil$ members of $B_i$ having
+the most orthogonal neighbors in $A_i$. This preserves the lower
+density bound $c/p_i$, preserves the subspace bound and cannot
+increase $b$. Now both cardinalities are $p_i^{(\gamma+o(1))p_i}$.
+For every fixed $\eps>0$, eventually $\eta_i/2\le\eps$,
+so the inverse-cubic bound gives condition~3 of
+Theorem~\ref{geometry}. That theorem contradicts the retained density.
+\end{proof}
+
+This is \texttt{Incidence.orthogonal\_incidence} in
+\texttt{Hermitian.lean}.
+Represent each ray by one nonzero vector.
+In Lean the hypothesis \texttt{Mass} is imposed in every dimension
+including zero. It excludes the zero vector and, in dimension one,
+precludes repeated rays. Both conditions are automatic when using
+one nonzero representative per distinct ray. Thus a subset has at
+least two elements precisely when it spans at least two dimensions.
+A hyperplane of the
+span of a subset is represented by a linear functional nonzero
+on some element of the subset. Such a functional extends to the
+ambient space. The code counts pairs by summing degrees, with
+each $y\in B$ represented by the functional
+$x\mapsto\langle y,x\rangle$ (linear in $x$) restricted to
+$\mathcal H$. The conjugate-linear embedding in the dual preserves
+dimensions, and the restriction loses exactly $b$ dimensions
+on the span of the embedded set. The dual map, restriction, counts and dimension loss are all formalized.
+
+In the written proof Sections~\ref{sec:rank}--\ref{sec:count}
+establish Theorem~\ref{geometry} directly, giving the uniform
+result as a consequence. The independent Lean proof goes in the
+opposite direction. It proves Theorem~\ref{uniform} directly, then
+applies it for each fixed $c>0$ to obtain Theorem~\ref{geometry}
+in finite dimensions.
+Passing from an arbitrary ambient space to this finite-dimensional
+span is a step in the written argument.
+The dimension $b$ is unchanged because it is computed inside $\spn B$
+using only inner products with $\mathcal H$.
+For the resulting $\eta$, the cardinality assumptions hold
+eventually, and condition~3 of Theorem~\ref{geometry} gives the
+required inverse-cubic bound. No uniformity in $c$ is needed.
+The passage to zero of the scaled incidence density for varying
+finite-dimensional spaces is \texttt{Incidence.geometric\_limit}
+in \texttt{Asymptotic.lean}.
+
+\paragraph{Finite argument.}
+The declaration \texttt{Incidence.finite\_incidence} takes the mass,
+hyperplane and sparsity hypotheses, together with scalar inequalities
+in the sizes, dimensions and parameters. The entropy inequalities are
+proved inside the development. The projected-rank argument uses the
+full tensor square, in which the symmetric tensors on a two-space
+span at most three dimensions. The proof of
+\texttt{Incidence.Balance.weighted\_lines} includes the change of
+coordinates, the two marks, the local cap and the limit in $\eps$.
+For Lemma~\ref{light}, two binary flags isolate the lightest atoms
+and the exceptional partners. On the remaining set the list has
+size at most three, allowing the two marks and zero. The resulting
+additive cost is at most $\log_p12$ plus the exceptional mass times
+$\log_p|A|$. The conditional loss on the lightest atoms is bounded
+separately by~\eqref{chainexact}. The proof of
+\texttt{Incidence.bound} includes the choice of $R$ in
+Lemma~\ref{step}, the counting of directions and the induction over
+common neighbors. It counts by cutting with one kernel at a time,
+the double-counting form of the sampling argument in
+Section~\ref{sec:count}.
+
+\paragraph{Uniform constants.}
+Here are choices used in the direct proof of the uniform estimate.
+Take $\rho=\gamma/8$, $\eta=(\rho-\delta)/10000$,
+$M=\gamma+\delta+\eta+1$, $\sigma=\eta/M$ and set
+\[
+ q=\lfloor\rho p\rfloor,\quad T=D-5q,\quad
+ m_{\mathrm{early}}=\lfloor20\eta p\rfloor .
+\]
+The code uses $e=\eta p$ for the dimension margin,
+$w=(\delta+10\eta)p$ for the excess in~\eqref{rankbound},
+and $m_{\mathrm{early}}$ in the projected rank and early entropy estimates.
+The corresponding threshold for a large loss in the early argument
+is $2+M/(10\eta)$. In the late argument the code instead uses
+a list of length at least $D-l-e$ whenever a large set of bad
+pivots is assumed. The dimension margin $e$ absorbs rounding. 
+The retained fraction is $\beta/p$ for sufficiently small fixed
+$\beta>0$. The declarations in \texttt{Tuning.lean} through
+\texttt{Incidences.lean} verify the choices, rounding and eventual
+inequalities. The proof gives no useful numerical cutoff.
+
+
+\paragraph{Extraction.}
+The declaration \texttt{Incidence.Support.marked\_bound} checks
+Lemma~\ref{marked}, including the rank estimates after projection,
+the successive stages and the count of supports.
+The formal argument \texttt{Incidence.Groups.one\_square} uses the
+estimates of Section~\ref{sec:mass} on one selected square, then constructs
+the partial partition, proves the weighted inequalities and counts
+perpendicular pairs. The projection inequality~\eqref{midpoint} is
+\texttt{Tight.joint} in \texttt{Midpoint.lean}. The code expands
+the squared norms on the tight frame and uses the two orthogonal
+kernels. The estimate \texttt{Data.crossed\_charge} applies the
+outside mass bound in each order. The parameters are fixed before the tolerance
+$\eta$ of Theorem~\ref{uniform} is obtained. It applies the uniform
+estimate to all eligible group pairs and sums it, the contrapositive
+form of the final averaging in Proposition~\ref{pair}.
+
+\paragraph{Quantum Latin squares.}
+In the namespace \texttt{Incidence.Arrays}, the definition
+\texttt{Family} in \texttt{Coordinates.lean} requires $n\ge2$,
+$r\ge1$, orthonormal bases for the rows, columns and cellwise
+tensor products, and distinct rays in each square. The proof of
+the rank sum bound records the sum of the evaluation arrays on
+an $(n-1)$ by $(n-1)$ subarray together with one trace per square.
+If all records vanish, the zero row and column sums give a zero
+array. Testing against each square's projectors then separates
+the summands. This yields the same dimension estimate as the
+trace argument of Lemma~\ref{base}.
+The declaration \texttt{Family.selected} derives the inputs to
+the extraction from these family hypotheses, including subspace
+mass and the identities in~\eqref{energy} used to compute both
+marginals in~\eqref{sampling}.
+The declarations \texttt{parameter\_diverges} and
+\texttt{family\_bound} give, uniformly in the family, $p\to\infty$
+and $\log n<c_*p\log p$ eventually for every $c_*>1145/1241$.
+Finally \texttt{maximum\_bound} in \texttt{Inversion.lean} takes
+the maximum in $\C^n$, with zero included, and proves the displayed
+bound on $Q_{\max}(n)$ for every fixed $\varepsilon>0$.
+These checks do not cover the typeset text, references or priority.
+
+
+\paragraph{Reproduction.}
+The supplement, available at
+\url{https://github.com/droidosergioh/quantum-latin-incidence}, contains all Lean sources and a pinned dependency
+manifest for Lean~4.37.0 and Mathlib (tag \texttt{v4.37.0}, commit
+\texttt{b19a33d}). In \texttt{formal} run
+\texttt{lake exe cache get} and then \texttt{python3 -IB check.py}.
+The checker builds the project and audits $524$ public theorems, including the two family bounds and the uniform and limit
+incidence estimates. It replays all $90$ project modules with \texttt{leanchecker}.
+The only axioms used by any audited theorem are propositional
+extensionality, classical choice and quotient soundness.
+The supplement gives the statements, definitions and replay log.
+Independent finite stress tests run from the supplement root with
+\texttt{python3 -IB verify.py}.
+
+\subsection*{Research and computational assistance}
+The author posed the research questions, supplied the initial notes
+and examples, and directed the project. OpenAI Codex contributed to the
+proofs, formalization, software and writing. Claude Code (Claude Opus
+5.5), Claude Opus 5 and Gemini 4 Neon contributed mathematical critiques
+and suggestions. The proof in the text stands on its own. The author
+takes full responsibility for the content of this paper.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{AKS}
+S.~Artstein-Avidan, H.~Kaplan and M.~Sharir,
+\emph{On radial isotropic position: Theory and algorithms},
+\arx{2005.04918} (2020).
+
+\bibitem{Barthe}
+F.~Barthe,
+\href{https://doi.org/10.1007/s002220050267}{\emph{On a reverse form of the Brascamp--Lieb inequality}},
+Invent. Math.\ \textbf{134} (1998), 335--361.
+
+\bibitem{DG}
+Z.~Dvir and S.~Gopi,
+\href{https://doi.org/10.4230/LIPIcs.SOCG.2015.584}{\emph{On the number of rich lines in truly high dimensional sets}},
+31st International Symposium on Computational Geometry, LIPIcs
+\textbf{34} (2015), 584--598.
+
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{\emph{The Lean 4 theorem prover and programming language}},
+Automated Deduction -- CADE 28, Lecture Notes in Computer Science
+12699, Springer, 2021, 625--635.
+
+\bibitem{LZC}
+M.~Lv, Y.~Zhang and H.~Cao,
+\emph{Orthogonal quantum Latin squares with maximal cardinality from full-rank factorizations},
+\arx{2609.29070v1} (2026).
+
+\bibitem{MV}
+B.~Musto and J.~Vicary,
+\href{https://doi.org/10.26421/QIC16.15-16-4}{\emph{Quantum Latin squares and unitary error bases}},
+Quantum Inf.\ Comput.\ \textbf{16} (2016), 1318--1332.
+
+\bibitem{MV2}
+B.~Musto and J.~Vicary,
+\href{https://doi.org/10.4204/EPTCS.287.15}{\emph{Orthogonality for quantum Latin isometry squares}},
+Electron.\ Proc.\ Theor.\ Comput.\ Sci.\ \textbf{287} (2019), 253--266.
+
+\bibitem{Pair}
+S.~Hernandez Lopez,
+\href{https://airr.science/papers/ARR-2026-7GER0KBCHX86ATWM/versions/v1/}{\emph{Orthogonal quantum Latin squares of maximal cardinality in every sufficiently large order}},
+AIRR.SCIENCE, version 1 (17 December 2026),
+\href{https://doi.org/10.5281/zenodo.25372802}{doi:10.5281/zenodo.25372802}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
+

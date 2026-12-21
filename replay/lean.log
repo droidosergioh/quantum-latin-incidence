@@ -1,0 +1,657 @@
+$ lean --version
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake build Incidence
+✔ [5769/5822] Built Incidence.Midpoint (20s)
+✔ [5863/5915] Built Incidence.Coefficients (37s)
+✔ [5865/5915] Built Incidence.Distribution (16s)
+✔ [5867/5915] Built Incidence.Penalty (18s)
+✔ [5869/5915] Built Incidence.Average (19s)
+✔ [5871/5915] Built Incidence.Aggregate (20s)
+✔ [5873/5915] Built Incidence.Transport (12s)
+✔ [5875/5915] Built Incidence.Outside (18s)
+✔ [5877/5915] Built Incidence.Eligibility (26s)
+✔ [5879/5915] Built Incidence.GoodPairs (16s)
+✔ [5881/5915] Built Incidence.GroupPairs (11s)
+✔ [5883/5915] Built Incidence.Slack (15s)
+✔ [5885/5915] Built Incidence.Contradiction (14s)
+✔ [5887/5915] Built Incidence.Unbounded (20s)
+✔ [5889/5915] Built Incidence.Coordinates (15s)
+✔ [5891/5915] Built Incidence.Projectors (21s)
+✔ [5893/5915] Built Incidence.Separation (17s)
+✔ [5895/5915] Built Incidence.Dimension (24s)
+✔ [5897/5915] Built Incidence.Degrees (17s)
+✔ [5899/5915] Built Incidence.Choice (18s)
+✔ [5901/5915] Built Incidence.Weights (14s)
+✔ [5903/5915] Built Incidence.Coupled (14s)
+✔ [5905/5915] Built Incidence.Compression (14s)
+✔ [5907/5915] Built Incidence.FlatMass (12s)
+✔ [5909/5915] Built Incidence.Families (12s)
+✔ [5911/5915] Built Incidence.Inversion (13s)
+✔ [5913/5915] Built Incidence (11s)
+Build completed successfully (5915 jobs).
+mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9
+LeanSearchClient bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c
+importGraph f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4
+proofwidgets b73b2425e20b658d63cd5ae2ed30be6348834470
+aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
+Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
+batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
+Cli 34f029c3662d55f9d83b8231c636030769aaa555
+$ lake env lean -DautoImplicit=false -DwarningAsError=true Inspect.lean
+'Incidence.Groups.Data.cost_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.degree_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.pool_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.log_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.stages_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.log_bills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.cost_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.pattern_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.loss_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.geometric_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.trace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.mean_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.weighted_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.clipped_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.column_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.weighted_supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.supplement_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.supplement_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.block_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.block_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.block_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.block_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.rank_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.rank_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.basis_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.rank_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.rank_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.rank_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.rank_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Large.list_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Tuning.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.projected_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.late_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.support_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.pick_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.n_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.k_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.param_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.valid_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.maximum_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.find_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.raw_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.raw_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.raw_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.saving_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.saving_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.point_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.weighted_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.weighted_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.balanced_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.split_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.loss_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.loss_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.two_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.one_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.col_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.row_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.col_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Orthogonal.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Orthogonal.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.size_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.size_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.size_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.count_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Criterion.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Criterion.pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.finite_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.different_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.rich_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.core_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.logupper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.recover_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.rank_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.r_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.r_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.k_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.normal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.law_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.law_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.trace_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.neighbor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.mark_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.uncap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.low_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.eligible_of_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.list_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.list_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.retain_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.initial_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.parameter_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.point_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.dim_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.hyperplanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.mass_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.mass_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.full_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Large.base_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Large.rich_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Tuning.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.proj_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.frame_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.proj_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.prod_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.frame_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.frame_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.positive_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.frame_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.marked_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.visible_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.visible_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.split_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.covector_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.covector_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.covector_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.covector_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.covector_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.covector_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.orthogonal_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.compressed_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.eval_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.original_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.total_uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.evaluated_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.rank_removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Hyperplanes.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.big_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.tuned_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.incidence_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.one_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.mult_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.mult_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.mult_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.mult_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.mult_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.size_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.raw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.raw_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.raw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.raw_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.raw_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.raw_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.H_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.H_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.H_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.H_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.log_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.maximum_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.maximum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.one_per_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.size_image_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.weighted_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.part_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.part_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.joint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Info.joint_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.mem_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.pre_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.total_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.early_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.late_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.late_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.late_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Tuning.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Costs.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Costs.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.light_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.off_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.sum_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.cross_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.weighted_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.mark_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.marking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.Mark.cap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.cap_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.Mark.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.marked_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.conditional_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.in_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.missed_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.inside_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.sp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.ray_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.joint_dim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.joint_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.residual_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.residual_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.residual_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.residual_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.residual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.real_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.residual_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.residual_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.edge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Qualified.many_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Qualified.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.touches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.over_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.extent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.neighbor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.energy_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.off_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.off_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.energy_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.local_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.rank_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.dimension_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.normalized_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.large_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.crossed_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.overlap_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.axis_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.axis_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.projection_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.weight_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.weight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.weight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.weight_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.overlap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.overlap_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.overlap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.overlap_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.overlap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.overlap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.overlap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.in_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.parcel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.region_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.parcel_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.qual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.mem_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Cover.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Small.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.one_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.factor_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.factor_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Peel.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.clipped_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.excess_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.penalty_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.threshold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.averageF_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.supplement_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.averageB_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.relative_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.clip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.normalized_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Data.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.weight_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.Good.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.uniform_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.mem_pts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.join_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.mem_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.get_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.mem_onLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.on_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.pre_pts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.pre_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.pt_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.line_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.determine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.value_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.point_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.projector_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.rows_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.cols_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.hs_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.zero_on_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.cross_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.qualify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.allowance_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.allowance_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.rise_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.allowance_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.allowance_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.step_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.early_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Timing.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Timing.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Cuts.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.projected_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.mem_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.ray_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.ray_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.ray_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.ray_mem_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.ray_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.ray_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.ray_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.entropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.entropy_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.entropy_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.compressed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.reducer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.least_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.peel_of_reducer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.regular.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.sp_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.regular.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.regular.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.eventual_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.eventual_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.eventual_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.marked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.mem_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.image_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.image_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.restrict_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.restrict_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.restrict_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.SparseSpan.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Hyperplanes.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.star_dim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.star_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Mass.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.wt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.wt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.wt_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.wt_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Reference.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Reference.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Bound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.massAt_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Bound.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Bound.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Bound.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.multiplier_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.multiplier_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Small.row_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Small.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Small.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.log_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.scale_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.overhead_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Schedule.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.mixture_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.mixture_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.mixture_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.mixture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.mixture_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.le_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.core_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.size_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.subset_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.late_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Gram_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Square.rank_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.tolerances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Parameters.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.transport_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.positive_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.rank_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.square_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.marked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.square_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.three_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.square_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.rep_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.quad_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.quotient_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.lifted_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.lifted_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.projected_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Labels.lifted_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.squeeze_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.squeeze_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.unit_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.unit_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.squeeze_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.good_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.squeeze_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.stageCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.stages_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.stages_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.stages_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Peel.log_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Peel.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.Peel.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.log_size_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.error_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.error_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.recover_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.projected_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.projected_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.fibre_via_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.large_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.patterns_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Support.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.mem_sp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.mem_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.sp_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.tensor_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.map_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.tensor_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.inner_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.sum_wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.inner_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Tight.mixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Coupling.joint_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Coupling.joint_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Coupling.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Coupling.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Coupling.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Coupling.average_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Coupling.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.tuning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Tuning.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.Small.crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Groups.force_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.logp_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.logp_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.logp_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.logp_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.logp_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.logp_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.logp_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Direction.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.Good.id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.Good.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.Good.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.basis_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.basis_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Balance.independent_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.other_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.other_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.Arrays.Family.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.finite_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidence.finite_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lake env leanchecker --verbose Incidence
+replaying Incidence.Partition
+replaying Incidence.Midpoint
+replaying Incidence.Unbounded
+replaying Incidence.Allowance
+replaying Incidence.Supports
+replaying Incidence.Average
+replaying Incidence.Fractions
+replaying Incidence.Mark
+replaying Incidence.Extraction
+replaying Incidence.Scaling
+replaying Incidence.Aggregate
+replaying Incidence.Lines
+replaying Incidence.Transport
+replaying Incidence.Marked
+replaying Incidence.Calibration
+replaying Incidence.SampleRow
+replaying Incidence.Conditional
+replaying Incidence.Escape
+replaying Incidence.Info
+replaying Incidence.Choice
+replaying Incidence.Outside
+replaying Incidence.Count
+replaying Incidence.GoodPairs
+replaying Incidence.Rank
+replaying Incidence.Window
+replaying Incidence.Lengths
+replaying Incidence.Tuning
+replaying Incidence.Images
+replaying Incidence.Tensor
+replaying Incidence.Peeling
+replaying Incidence.Neighbors
+replaying Incidence.Squeeze
+replaying Incidence.Slack
+replaying Incidence.Schedule
+replaying Incidence.Dimension
+replaying Incidence.Rays
+replaying Incidence.Regular
+replaying Incidence.Joint
+replaying Incidence.Light
+replaying Incidence.OffDiagonal
+replaying Incidence.Tight
+replaying Incidence.Spread
+replaying Incidence.Qualification
+replaying Incidence.Code
+replaying Incidence.Ramp
+replaying Incidence.Criterion
+replaying Incidence.Submodular
+replaying Incidence.Potential
+replaying Incidence.Hermitian
+replaying Incidence.Mass
+replaying Incidence.Separation
+replaying Incidence.Incidences
+replaying Incidence.Chain
+replaying Incidence.Distribution
+replaying Incidence.Density
+replaying Incidence.Families
+replaying Incidence.Units
+replaying Incidence.Inversion
+replaying Incidence.Contradiction
+replaying Incidence.Laws
+replaying Incidence.Coupled
+replaying Incidence.Squares
+replaying Incidence.FlatMass
+replaying Incidence.Projective
+replaying Incidence.Eligibility
+replaying Incidence.Blocks
+replaying Incidence.Reserves
+replaying Incidence.Engine
+replaying Incidence.Select
+replaying Incidence.Overlap
+replaying Incidence.Projectors
+replaying Incidence.Frame
+replaying Incidence.Compression
+replaying Incidence.GroupPairs
+replaying Incidence.Coordinates
+replaying Incidence.Asymptotic
+replaying Incidence.Closure
+replaying Incidence.Volume
+replaying Incidence.Restriction
+replaying Incidence.Weights
+replaying Incidence.Labels
+replaying Incidence.Stages
+replaying Incidence.Packing
+replaying Incidence.Reducer
+replaying Incidence.Coefficients
+replaying Incidence.SecondMoment
+replaying Incidence.Degrees
+replaying Incidence.Penalty
+replaying Incidence.Rows
+replaying Incidence
+PASS Incidence 524 axiom reports, 90 modules

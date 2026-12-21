@@ -1,0 +1,26 @@
+PASS n=9 with 81 distinct rays, projector rank 33 and 6561 matrix entries of mixed contractions
+PASS 4599 coordinate subspace checks including 513 proper subspaces with extra rays
+PASS 259 crossed checks for actual groups, 0 need the saving
+PASS unequal groups, variance, both costs, midpoint, outside mass and both marginals for 20 groups
+PASS 290 positive-probability low-cost pairs and 36 nonorthogonal zero-probability controls across groups
+PASS unweighted group counts rejected and 5 enlargements by cell
+PASS 28 by 28 example, 306936 ray pairs and 21168 row or column pairs
+PASS both directions need the outside term, 20 possible sampled pairs each way
+PASS 595448 complex projection triples including 2122 nonzero rank equalities
+PASS 6112 pairs with trace below rank and 17016 counterexamples to replacing the rank by the trace
+PASS 54705 pointwise trials including 17689 positive savings, 178 violations with the larger coefficient 3/5
+PASS 13260 crossed estimates, 10391 fail without the outside saving
+PASS selected Lean definitions and theorem statements agree with the source files
+PASS negative control for dropping the exceptional set
+PASS integer entropy checks for 12 projective configurations
+  submodularity with the exception term 16320
+  independent-direction chain inequalities 2532
+  unconditioned directional chains 2880
+  failures without the exception term 4486
+PASS negative control for the one-mark local inequality
+PASS line ranks, local caps, full subset spread tests, flag bounds, nonzero misses 1552 870 28 408 28
+PASS 1650 quadratic schedules covering 497820 individual steps
+PASS two altered schedules violate their required margins
+PASS 1650 rounded asymptotic tests and equality at 1145/1241
+PASS audit list for 524 public theorems
+This finite stress test does not certify the asymptotic proof.

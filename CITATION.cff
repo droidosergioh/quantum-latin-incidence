@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and identify the version you used."
+title: "Orthogonal incidences of complex rays and families of maximal quantum Latin squares"
+authors:
+  - family-names: "Hernandez Lopez"
+    given-names: "Sergio"
+    affiliation: "Accon Smart, Spain"
+type: software
+version: "1.0"
+date-released: "2026-12-21"
+repository-code: "https://github.com/droidosergioh/quantum-latin-incidence"
+license: [MIT, CC-BY-4.0]
+keywords:
+  - quantum Latin squares
+  - incidence geometry
+  - complex rays
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "Orthogonal incidences of complex rays and families of maximal quantum Latin squares"
+  authors:
+    - family-names: "Hernandez Lopez"
+      given-names: "Sergio"
+      affiliation: "Accon Smart, Spain"
+  url: "https://github.com/droidosergioh/quantum-latin-incidence"
+  date-published: "2026-12-21"
