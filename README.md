@@ -1,6 +1,6 @@
 # Orthogonal incidences of complex rays and families of maximal quantum Latin squares
 
-**Version 1.0, 21 December 2026.** Author: Sergio Hernandez Lopez (Accon Smart, Spain). Start with [the paper](upper.pdf). The [TeX source](upper.tex) contains all references. The argument is self-contained.
+**Version 1.0, 21 December 2026.** Author: Sergio Hernandez Lopez (Accon Smart, Spain), ORCID [0009-0005-5391-1259](https://orcid.org/0009-0005-5391-1259). Start with [the paper](upper.pdf). The [TeX source](upper.tex) contains all references. The argument is self-contained.
 
 ## Result
 
